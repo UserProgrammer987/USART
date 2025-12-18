@@ -209,12 +209,15 @@ void USART1_IRQHandler(void)
 	if (USART1->ISR & USART_ISR_RXNE)
     {
       num = USART1->RDR;
-			GPIOC -> ODR ^= (1 << 6);
+			
+			//usart_transmit(num);
+			
+			//USART1 -> RQR |= (1 << USART_RQR_RXFRQ);
     }
   /* USER CODE END USART1_IRQn 0 */
 		
   /* USER CODE BEGIN USART1_IRQn 1 */
-
+	GPIOC -> ODR ^= (1 << 6);
   /* USER CODE END USART1_IRQn 1 */
 }
 

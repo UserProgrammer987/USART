@@ -90,7 +90,7 @@ int main(void)
   HAL_Init();
 
   /* USER CODE BEGIN Init */
-
+	
   /* USER CODE END Init */
 
   /* Configure the system clock */
@@ -105,6 +105,7 @@ int main(void)
   MX_USART1_UART_Init();
   /* USER CODE BEGIN 2 */
 	USART1->CR1 |= USART_CR1_RXNEIE;
+	NVIC_EnableIRQ(USART1_IRQn);
   /* USER CODE END 2 */
 
   /* Infinite loop */
@@ -120,9 +121,8 @@ int main(void)
 		//num = 128;
 		HAL_Delay(500);
 		usart_transmit(num);
+		//GPIOC -> ODR ^= (1 << 6);
 		HAL_Delay(500);
-
-		
     
   }
   /* USER CODE END 3 */
